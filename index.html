@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXS Group – Broker Credite Online | Compară 150+ oferte</title>
+<meta name="description" content="AXS Group — compară ofertele de credite de la 25+ bănci și IFN-uri. Credit ipotecar, nevoi personale, refinanțare. Gratuit, rapid, fără efecte asupra scorului FICO.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{background:var(--navy);min-height:600px;display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-200px;top:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(27,79,216,0.18) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;left:35%;bottom:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(245,166,35,0.05) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(27,79,216,0.25);border:1px solid rgba(27,79,216,0.4);color:#93B4F8;font-size:13px;font-weight:500;padding:6px 14px;border-radius:100px;margin-bottom:1.5rem;}
+.pulse{width:7px;height:7px;border-radius:50%;background:#93B4F8;animation:pulse 2s infinite;display:inline-block;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:white;line-height:1.15;letter-spacing:-1px;margin-bottom:1.25rem;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{color:rgba(255,255,255,0.65);font-size:17px;line-height:1.6;margin-bottom:2rem;font-weight:300;}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;}
+.hero-stat strong{display:block;font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:white;}
+.hero-stat span{font-size:12px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;}.hero{min-height:auto;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-text">AXS<span> Group</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="credit-nevoi-personale.html">Nevoi personale</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Aplică gratuit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="pulse"></span> Broker autorizat BNR — România</div>
+      <h1>Creditul potrivit<br>pentru <em>tine</em>,<br>în 5 minute.</h1>
+      <p class="hero-sub">AXS Group compară ofertele de la 25+ bănci și IFN-uri, verifici eligibilitatea și aplici — totul online, gratuit și fără efecte asupra scorului FICO.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn-primary">Calculează rata →</a>
+        <a href="contact.html" class="btn-outline">Aplică gratuit</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>150+</strong><span>Oferte disponibile</span></div>
+        <div class="hero-stat"><strong>25+</strong><span>Bănci partenere</span></div>
+        <div class="hero-stat"><strong>4.8★</strong><span>Rating clienți</span></div>
+        <div class="hero-stat"><strong>100%</strong><span>Gratuit</span></div>
+      </div>
+    </div>
+
+    <!-- CALCULATOR -->
+    <div id="calculator" class="calc-card">
+      <div class="calc-title">🧮 Calculator credit instant</div>
+      <div class="calc-tabs">
+        <button class="calc-tab active" onclick="setTab(this,'personal')">Nevoi personale</button>
+        <button class="calc-tab" onclick="setTab(this,'ipotecar')">Ipotecar</button>
+        <button class="calc-tab" onclick="setTab(this,'ifn')">IFN</button>
+      </div>
+      <div class="calc-field">
+        <label>Suma dorită</label>
+        <div class="range-wrap">
+          <input type="range" id="suma-range" min="1000" max="200000" step="1000" value="30000" oninput="updateCalc();updateRange(this)">
+          <div class="range-val"><span>1.000</span><span class="val-center" id="suma-val">30.000 LEI</span><span>200.000</span></div>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Perioada de rambursare</label>
+        <div class="range-wrap">
+          <input type="range" id="per-range" min="6" max="120" step="6" value="36" oninput="updateCalc();updateRange(this)">
+          <div class="range-val"><span>6 luni</span><span class="val-center" id="per-val">36 luni</span><span>120 luni</span></div>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Venituri nete / lună (LEI)</label>
+          <input type="number" class="calc-input" id="venituri" value="4000" oninput="updateCalc()">
+        </div>
+        <div class="calc-field">
+          <label>Tip angajare</label>
+          <select class="calc-input" onchange="updateCalc()">
+            <option>Stat / bugetar</option>
+            <option>Privat</option>
+            <option>PFA / SRL</option>
+            <option>Pensionar</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-res-item"><span>Rată lunară de la</span><strong id="rata">---</strong></div>
+        <div class="calc-res-item"><span>Dobândă anuală</span><strong id="dob">---</strong></div>
+        <div class="calc-res-item"><span>Total rambursat</span><strong id="total">---</strong></div>
+      </div>
+      <button class="btn-calc" onclick="window.location='contact.html'">Compară ofertele gratuit →</button>
+    </div>
+  </div>
+</section>
+
+<!-- PARTENERI -->
+<div class="partners">
+  <div class="partners-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">25+ instituții financiare partenere</div>
+    <div class="bank-grid">
+      <span class="bank-pill">BCR</span><span class="bank-pill">BRD</span>
+      <span class="bank-pill">Banca Transilvania</span><span class="bank-pill">ING Bank</span>
+      <span class="bank-pill">Raiffeisen</span><span class="bank-pill">UniCredit</span>
+      <span class="bank-pill">Garanti BBVA</span><span class="bank-pill">TBI Bank</span>
+      <span class="bank-pill">Patria Bank</span><span class="bank-pill">Libra Bank</span>
+      <span class="bank-pill">ProCredit</span><span class="bank-pill">Credius</span>
+      <span class="bank-pill">Viva Credit</span><span class="bank-pill">iCredit</span>
+      <span class="bank-pill">Mogo IFN</span><span class="bank-pill">Ocean Credit</span>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon">✓</div>100% gratuit, fără obligații</div>
+    <div class="trust-item"><div class="trust-icon">🔒</div>Nu afectăm scorul FICO</div>
+    <div class="trust-item"><div class="trust-icon">⚡</div>Răspuns în 5 minute</div>
+    <div class="trust-item"><div class="trust-icon">🏆</div>Broker autorizat BNR</div>
+    <div class="trust-item"><div class="trust-icon">🛡️</div>Date protejate GDPR</div>
+  </div>
+</div>
+
+<!-- CUM FUNCTIONEAZA -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Cum funcționează AXS Group?</h2>
+      <p>Trei pași simpli și obții creditul potrivit — fără drumuri la bancă și fără stres.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card" data-num="01">
+        <div class="step-icon">🔍</div>
+        <h3>Compari ofertele</h3>
+        <p>Introduci suma și perioada dorită. Îți afișăm instant toate ofertele de la băncile și IFN-urile partenere, ordonate după rata lunară și DAE.</p>
+      </div>
+      <div class="step-card" data-num="02">
+        <div class="step-icon">✅</div>
+        <h3>Verifici eligibilitatea</h3>
+        <p>Ne dai câteva detalii despre situația ta financiară și îți spunem rapid dacă ești eligibil — ca un broker, dar în câteva minute.</p>
+      </div>
+      <div class="step-card" data-num="03">
+        <div class="step-icon">🎉</div>
+        <h3>Aplici și primești banii</h3>
+        <p>Cererea merge direct la instituția aleasă. Urmărești progresul și ești contactat de un specialist AXS Group dedicat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPURI CREDIT -->
+<section class="dark-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Ce tip de credit cauți?</h2>
+      <p>AXS Group acoperă toate tipurile de finanțare disponibile pe piața din România.</p>
+    </div>
+    <div class="types-grid">
+      <a href="credit-ipotecar.html" class="type-card">
+        <div class="type-icon">🏠</div>
+        <h3>Credit ipotecar</h3>
+        <p>Pentru casa visurilor tale. Compari oferte de la 15 bănci, calculezi avansul și afli suma maximă. Dobânzi de la 4.5% / an.</p>
+        <span class="type-link">Calculează creditul →</span>
+      </a>
+      <a href="credit-nevoi-personale.html" class="type-card">
+        <div class="type-icon">💳</div>
+        <h3>Credit nevoi personale</h3>
+        <p>Rapid și flexibil. Pentru mașină, renovare, vacanță sau orice altă nevoie. Fără ipotecă. Dobânzi de la 8.85% / an.</p>
+        <span class="type-link">Vezi ofertele →</span>
+      </a>
+      <a href="refinantare.html" class="type-card">
+        <div class="type-icon">🔄</div>
+        <h3>Refinanțare</h3>
+        <p>Reduci rata lunară sau consolidezi mai multe credite într-unul singur. Calculezi instant cât economisești față de creditul actual.</p>
+        <span class="type-link">Calculează economiile →</span>
+      </a>
+      <a href="credit-ifn.html" class="type-card">
+        <div class="type-icon">⚡</div>
+        <h3>Credit IFN rapid</h3>
+        <p>Ai nevoie urgentă de bani? IFN-urile partenere aprobă în ore — chiar și cu scoring mai mic sau venituri nestandard.</p>
+        <span class="type-link">Aplică acum →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DE CE AXS GROUP -->
+<section class="section" style="background:var(--surface);">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>De ce AXS Group?</h2>
+      <p>Suntem de partea ta, nu a băncii. Câștigăm doar dacă tu obții creditul potrivit.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon">🎯</div>
+        <h3>Cel mai mare comparator</h3>
+        <p>Peste 150 de produse de creditare de la 25+ instituții financiare — totul într-un singur loc, actualizat zilnic.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">👨‍💼</div>
+        <h3>Brokeri certificați</h3>
+        <p>Specialiști în creditare autorizați BNR, gata să te ghideze de la prima întrebare până la semnarea contractului.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📱</div>
+        <h3>100% online</h3>
+        <p>Aplici din confortul casei, urmărești statusul în timp real și primești notificări la fiecare pas al procesului.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">💰</div>
+        <h3>Complet gratuit</h3>
+        <p>Serviciul AXS Group este 100% gratuit pentru tine. Suntem remunerați de instituțiile financiare partenere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALE -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="review-score">
+      <strong>4.8</strong>
+      <div class="stars">★★★★★</div>
+      <span>din 312 recenzii verificate Google</span>
+    </div>
+    <div class="section-header"><h2>Ce spun clienții noștri</h2></div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Am obținut creditul ipotecar mult mai ușor decât mă așteptam. Specialistul AXS Group m-a ghidat pas cu pas și am economisit timp considerabil."</p>
+        <div class="reviewer"><div class="reviewer-avatar">AM</div><div><div class="reviewer-name">Andrei M.</div><div class="reviewer-date">15 mai 2026 · Cluj-Napoca</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Am comparat 8 oferte în câteva minute și am ales cea mai avantajoasă. Rata e cu 180 lei mai mică față de ce îmi oferea banca direct. Mulțumesc AXS Group!"</p>
+        <div class="reviewer"><div class="reviewer-avatar">RP</div><div><div class="reviewer-name">Raluca P.</div><div class="reviewer-date">3 mai 2026 · București</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Consultantul a găsit soluția perfectă pentru situația mea. Nu credeam că e posibil să obțin creditul atât de ușor. Recomand AXS Group cu toată încrederea!"</p>
+        <div class="reviewer"><div class="reviewer-avatar">MI</div><div><div class="reviewer-name">Mihai I.</div><div class="reviewer-date">28 apr 2026 · Timișoara</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Gata să găsești creditul potrivit?</h2>
+  <p>Peste 5.000 de clienți mulțumiți au ales AXS Group. Acum e rândul tău.</p>
+  <a href="contact.html" class="btn-primary" style="font-size:16px;padding:16px 36px;">Aplică gratuit acum →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a>
+      <p class="footer-desc">AXS Group este un broker online de credite, autorizat BNR. Aducem în același loc toate ofertele de creditare din România pentru ca tu să poți alege rapid și informat.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Servicii</h4><ul>
+      <li><a href="credit-nevoi-personale.html">Credit nevoi personale</a></li>
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Calculatoare</h4><ul>
+      <li><a href="credit-ipotecar.html#calculator">Calculator ipotecar</a></li>
+      <li><a href="credit-nevoi-personale.html#calculator">Calculator personal</a></li>
+      <li><a href="refinantare.html#calculator">Simulare refinanțare</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Companie</h4><ul>
+      <li><a href="#">Despre noi</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">GDPR</a></li>
+      <li><a href="#">Termeni și condiții</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AXS Group SRL — Broker credite autorizat BNR. Toate drepturile rezervate.</p>
+    <div class="footer-links"><a href="#">Cookies</a><a href="#">Confidențialitate</a><a href="#">ANPC</a></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const tabConfig={
+  personal:{dob:8.85,sumaMax:200000,sumaStep:1000,perMax:120},
+  ipotecar:{dob:4.5,sumaMax:1500000,sumaStep:5000,perMax:420},
+  ifn:{dob:18,sumaMax:20000,sumaStep:500,perMax:60}
+};
+let currentTab='personal';
+function setTab(el,tab){
+  document.querySelectorAll('.calc-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active'); currentTab=tab;
+  const sr=document.getElementById('suma-range');
+  const pr=document.getElementById('per-range');
+  const cfg=tabConfig[tab];
+  sr.max=cfg.sumaMax; sr.step=cfg.sumaStep;
+  pr.max=cfg.perMax;
+  updateCalc(); updateRange(sr); updateRange(pr);
+}
+function updateCalc(){
+  const suma=parseInt(document.getElementById('suma-range').value)||30000;
+  const luni=parseInt(document.getElementById('per-range').value)||36;
+  const dob=tabConfig[currentTab].dob;
+  const rata=calcRata(suma,luni,dob);
+  document.getElementById('rata').textContent=fmt(rata)+' LEI';
+  document.getElementById('dob').textContent=dob.toFixed(2)+'%';
+  document.getElementById('total').textContent=fmt(rata*luni)+' LEI';
+  document.getElementById('suma-val').textContent=fmt(suma)+' LEI';
+  document.getElementById('per-val').textContent=luni+' luni';
+}
+updateCalc();
+updateRange(document.getElementById('suma-range'));
+updateRange(document.getElementById('per-range'));
+</script>
+</body>
+</html>

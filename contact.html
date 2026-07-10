@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & Aplică Gratuit | AXS Group</title>
+<meta name="description" content="Aplică gratuit pentru un credit prin AXS Group. Completezi formularul și un specialist te contactează în 30 de minute. Broker autorizat BNR.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.contact-hero{background:var(--navy);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.contact-hero::before{content:'';position:absolute;left:50%;top:-100px;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(27,79,216,0.15) 0%,transparent 70%);pointer-events:none;}
+.contact-hero h1{font-size:clamp(2rem,3.5vw,2.8rem);font-weight:800;color:white;letter-spacing:-0.5px;margin-bottom:1rem;}
+.contact-hero h1 em{color:var(--gold);font-style:normal;}
+.contact-hero p{color:rgba(255,255,255,0.65);font-size:17px;max-width:540px;margin:0 auto;line-height:1.6;}
+.contact-layout{display:grid;grid-template-columns:1fr 380px;gap:2.5rem;max-width:1100px;margin:0 auto;padding:4rem 2rem;}
+.apply-form-card{background:white;border-radius:var(--radius-lg);padding:2.5rem;box-shadow:0 8px 40px rgba(0,0,0,0.1);border:1px solid var(--border);}
+.apply-form-card h2{font-size:22px;font-weight:800;margin-bottom:0.5rem;}
+.subtitle{font-size:14px;color:var(--text-mid);margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.form-section-title{font-size:12px;font-weight:700;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.8px;margin:1.5rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--border);}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-field label{display:block;font-size:13px;font-weight:500;color:var(--text-mid);margin-bottom:5px;}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;background:white;transition:border-color 0.2s;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--blue);}
+.form-field textarea{resize:vertical;min-height:90px;}
+.checkbox-row{display:flex;align-items:flex-start;gap:10px;margin-top:1rem;}
+.checkbox-row input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);flex-shrink:0;}
+.checkbox-row label{font-size:13px;color:var(--text-mid);line-height:1.5;}
+.checkbox-row a{color:var(--blue);text-decoration:none;}
+.submit-btn{width:100%;background:var(--blue);color:white;padding:16px;border-radius:var(--radius);font-size:16px;font-weight:700;border:none;cursor:pointer;margin-top:1.5rem;font-family:'Syne',sans-serif;transition:all 0.2s;letter-spacing:0.3px;}
+.submit-btn:hover{background:var(--blue-light);transform:translateY(-1px);}
+.form-success-screen{display:none;text-align:center;padding:3rem 1rem;}
+.form-success-screen .check{width:72px;height:72px;background:#ECFDF5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 1.5rem;}
+.form-success-screen h3{font-size:22px;font-weight:800;margin-bottom:0.75rem;}
+.form-success-screen p{color:var(--text-mid);font-size:15px;line-height:1.6;margin-bottom:1.5rem;}
+.sidebar-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;margin-bottom:1.25rem;}
+.sidebar-card h3{font-size:16px;font-weight:700;margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);}
+.contact-item{display:flex;align-items:center;gap:12px;margin-bottom:1rem;font-size:14px;}
+.contact-item:last-child{margin-bottom:0;}
+.contact-icon{width:38px;height:38px;background:var(--blue-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.contact-label{font-size:11px;color:var(--text-light);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;}
+.contact-val{font-weight:500;color:var(--text);}
+.contact-val a{color:var(--blue);text-decoration:none;}
+.hours-row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--border);}
+.hours-row:last-child{border-bottom:none;}
+.hours-row span:last-child{font-weight:600;color:var(--text);}
+.step-mini{display:flex;gap:12px;align-items:flex-start;margin-bottom:1rem;}
+.step-mini:last-child{margin-bottom:0;}
+.step-mini-num{width:28px;height:28px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.step-mini h4{font-size:14px;font-weight:600;margin-bottom:2px;}
+.step-mini p{font-size:12px;color:var(--text-mid);line-height:1.5;}
+@media(max-width:900px){
+  .contact-layout{grid-template-columns:1fr;}
+  .form-grid-3{grid-template-columns:1fr 1fr;}
+  .form-grid-2{grid-template-columns:1fr;}
+}
+@media(max-width:480px){.form-grid-3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="credit-nevoi-personale.html">Nevoi personale</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Aplică gratuit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner"><a href="index.html">Acasă</a> › Contact & Aplică</div>
+</div>
+
+<div class="contact-hero">
+  <h1>Aplică gratuit —<br>specialistul vine <em>la tine</em></h1>
+  <p>Completezi formularul în 2 minute. Un broker AXS Group certificat te contactează în maxim 30 de minute și găsim împreună cel mai bun credit pentru tine.</p>
+</div>
+
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon">⚡</div>Răspuns în 30 minute</div>
+    <div class="trust-item"><div class="trust-icon">✓</div>100% gratuit, fără obligații</div>
+    <div class="trust-item"><div class="trust-icon">🔒</div>Date protejate GDPR</div>
+    <div class="trust-item"><div class="trust-icon">🏆</div>Broker autorizat BNR</div>
+  </div>
+</div>
+
+<div id="apply" style="background:var(--surface);padding:0 0 4rem;">
+  <div class="contact-layout">
+
+    <!-- FORMULAR -->
+    <div class="apply-form-card">
+      <h2>Cerere consultanță gratuită</h2>
+      <p class="subtitle">Completează formularul de mai jos. Câmpurile marcate cu * sunt obligatorii.</p>
+
+      <div id="form-body">
+        <div class="form-section-title">👤 Date personale</div>
+        <div class="form-grid-3">
+          <div class="form-field"><label>Prenume *</label><input type="text" id="prenume" placeholder="ex: Andrei"></div>
+          <div class="form-field"><label>Nume *</label><input type="text" id="nume" placeholder="ex: Popescu"></div>
+          <div class="form-field"><label>Vârstă</label><input type="number" id="varsta" placeholder="ex: 35" min="18" max="75"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field"><label>Telefon *</label><input type="tel" id="telefon" placeholder="07xx xxx xxx"></div>
+          <div class="form-field"><label>Email *</label><input type="email" id="email" placeholder="adresa@email.ro"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Județ *</label>
+            <select id="judet">
+              <option value="">Selectează județul</option>
+              <option>București</option><option>Ilfov</option><option>Cluj</option>
+              <option>Timiș</option><option>Iași</option><option>Constanța</option>
+              <option>Brașov</option><option>Prahova</option><option>Dolj</option>
+              <option>Galați</option><option>Mureș</option><option>Bihor</option>
+              <option>Sibiu</option><option>Bacău</option><option>Argeș</option>
+              <option>Dâmbovița</option><option>Hunedoara</option><option>Alt județ</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Localitate</label><input type="text" id="localitate" placeholder="ex: București, Sector 3"></div>
+        </div>
+
+        <div class="form-section-title">💼 Situație financiară</div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Tip angajare *</label>
+            <select id="tip-angajare">
+              <option value="">Selectează</option>
+              <option>Angajat la stat / bugetar</option>
+              <option>Angajat la privat</option>
+              <option>PFA / Liber profesionist</option>
+              <option>Administrator SRL</option>
+              <option>Pensionar</option>
+              <option>Venituri din chirii</option>
+              <option>Șomer / fără venituri</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Venituri nete / lună (LEI) *</label><input type="number" id="venituri" placeholder="ex: 4500"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Vechime la actualul angajator</label>
+            <select id="vechime">
+              <option>Sub 3 luni</option><option>3–6 luni</option>
+              <option>6–12 luni</option><option>1–3 ani</option><option>Peste 3 ani</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Rate lunare existente (LEI)</label><input type="number" id="rate-existente" placeholder="ex: 0 sau 800"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Situație Birou de Credit</label>
+            <select id="birou">
+              <option>Fără restanțe</option><option>Restanțe achitate</option>
+              <option>Restanțe active mici</option><option>Restanțe active mari</option>
+              <option>Nu știu</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Dețin proprietate imobiliară</label>
+            <select id="proprietate">
+              <option>Nu dețin</option><option>Da, fără credit</option>
+              <option>Da, cu credit ipotecar</option><option>Mai multe proprietăți</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title">💳 Detalii credit solicitat</div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Tipul creditului *</label>
+            <select id="tip-credit">
+              <option value="">Selectează tipul</option>
+              <option>Credit nevoi personale</option>
+              <option>Credit ipotecar – prima locuință</option>
+              <option>Credit ipotecar – Noua Casă</option>
+              <option>Credit ipotecar – altă locuință</option>
+              <option>Refinanțare credit personal</option>
+              <option>Refinanțare credit ipotecar</option>
+              <option>Credit IFN rapid</option>
+              <option>Nu știu, vreau consiliere</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Suma dorită (LEI) *</label><input type="number" id="suma" placeholder="ex: 50000"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Perioada preferată</label>
+            <select id="perioada">
+              <option>Sub 12 luni</option><option>1–3 ani</option>
+              <option>3–5 ani</option><option>5–10 ani</option>
+              <option>10–20 ani</option><option>20–35 ani</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Urgența cererii</label>
+            <select id="urgenta">
+              <option>Nu e urgent, vreau cea mai bună ofertă</option>
+              <option>Moderat urgent – câteva săptămâni</option>
+              <option>Urgent – în această săptămână</option>
+              <option>Foarte urgent – azi / mâine</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field"><label>Alte detalii sau întrebări</label><textarea id="detalii" placeholder="Spune-ne mai multe despre situația ta sau întrebările pe care le ai..."></textarea></div>
+
+        <div class="form-section-title">📞 Preferințe contact</div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Modalitate preferată</label>
+            <select id="contact-mod">
+              <option>Telefon</option><option>WhatsApp</option>
+              <option>Email</option><option>Oricare</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Interval orar preferat</label>
+            <select id="interval">
+              <option>09:00 – 12:00</option><option>12:00 – 15:00</option>
+              <option>15:00 – 18:00</option><option>18:00 – 20:00</option>
+              <option>Oricând în program</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="gdpr">
+          <label for="gdpr">* Sunt de acord cu prelucrarea datelor mele personale conform <a href="#">Politicii de Confidențialitate</a> AXS Group în scopul procesării cererii.</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="marketing">
+          <label for="marketing">Accept să primesc oferte și informații financiare de la AXS Group pe email / SMS (opțional).</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="tnc">
+          <label for="tnc">* Am citit și sunt de acord cu <a href="#">Termenii și Condițiile</a> AXS Group.</label>
+        </div>
+
+        <button class="submit-btn" onclick="submitForm()">Trimite cererea de consultanță gratuită →</button>
+        <p style="font-size:12px;color:var(--text-light);text-align:center;margin-top:1rem;">Un specialist AXS Group te va contacta în maxim 30 de minute (L–V 09:00–20:00, S 09:00–14:00).</p>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="form-success-screen" id="form-success">
+        <div class="check">✅</div>
+        <h3>Cererea ta a fost trimisă!</h3>
+        <p>Mulțumim, <strong id="success-name"></strong>! Un specialist AXS Group te va contacta în maxim <strong>30 de minute</strong> la numărul furnizat.</p>
+        <p style="font-size:13px;color:var(--text-light);">Verifică și folderul Spam dacă nu primești emailul de confirmare în câteva minute.</p>
+        <a href="index.html" class="btn-primary" style="margin-top:1.5rem;">Înapoi la pagina principală</a>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+      <div class="sidebar-card">
+        <h3>📞 Date de contact AXS Group</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div><div class="contact-label">Telefon / WhatsApp</div><div class="contact-val"><a href="tel:+40700000000">0700 000 000</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><div class="contact-label">Email</div><div class="contact-val"><a href="mailto:contact@axsgroup.ro">contact@axsgroup.ro</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div><div class="contact-label">Website</div><div class="contact-val"><a href="https://axsgroup.ro">axsgroup.ro</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-label">Sediu central</div><div class="contact-val">Str. Exemplu nr. 1, București</div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>🕐 Program de lucru</h3>
+        <div class="hours-row"><span>Luni – Vineri</span><span>09:00 – 20:00</span></div>
+        <div class="hours-row"><span>Sâmbătă</span><span>09:00 – 14:00</span></div>
+        <div class="hours-row"><span>Duminică</span><span>Închis</span></div>
+        <p style="font-size:12px;color:var(--text-light);margin-top:1rem;">Formularele primite în afara programului sunt procesate în prima zi lucrătoare.</p>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>⚡ Ce se întâmplă după ce trimiți?</h3>
+        <div class="step-mini"><div class="step-mini-num">1</div><div><h4>Te contactăm în 30 min</h4><p>Un broker AXS Group certificat te sună pentru a înțelege exact ce ai nevoie.</p></div></div>
+        <div class="step-mini"><div class="step-mini-num">2</div><div><h4>Analizăm situația ta</h4><p>Verificăm eligibilitatea și identificăm cele mai bune oferte pentru profilul tău.</p></div></div>
+        <div class="step-mini"><div class="step-mini-num">3</div><div><h4>Pregătim dosarul</h4><p>Gestionăm toată documentația și comunicarea cu banca aleasă.</p></div></div>
+        <div class="step-mini"><div class="step-mini-num">4</div><div><h4>Semnezi și ești gata</h4><p>Primești banii în cont. Simplu, rapid și complet gratuit.</p></div></div>
+      </div>
+
+      <div class="sidebar-card" style="text-align:center;">
+        <div style="color:var(--gold);font-size:18px;letter-spacing:3px;">★★★★★</div>
+        <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;margin:4px 0;">4.8</div>
+        <div style="font-size:13px;color:var(--text-mid);margin-bottom:1.25rem;">din 312 recenzii Google</div>
+        <div class="review-card" style="text-align:left;margin-bottom:0;">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" style="font-size:13px;">"Rapid, profesionist și gratuit. Am obținut un credit cu 150 lei mai mic pe lună față de oferta băncii mele. Mulțumesc AXS Group!"</p>
+          <div class="reviewer"><div class="reviewer-avatar" style="width:28px;height:28px;font-size:11px;">MV</div><div><div class="reviewer-name" style="font-size:13px;">Maria V. · București</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a><p class="footer-desc">AXS Group — broker online de credite, autorizat BNR. Comparăm ofertele de la 25+ instituții financiare din România.</p></div>
+    <div class="footer-col"><h4>Servicii</h4><ul>
+      <li><a href="credit-nevoi-personale.html">Credit nevoi personale</a></li>
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Informații</h4><ul>
+      <li><a href="#">Despre noi</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Parteneri</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul>
+      <li><a href="#">Termeni și condiții</a></li>
+      <li><a href="#">Politică GDPR</a></li>
+      <li><a href="#">Politică cookies</a></li>
+      <li><a href="#">ANPC</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AXS Group SRL — Broker credite autorizat BNR. Toate drepturile rezervate.</p>
+    <div class="footer-links"><a href="#">Cookies</a><a href="#">Confidențialitate</a><a href="#">ANPC</a></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function submitForm(){
+  const prenume=document.getElementById('prenume').value.trim();
+  const telefon=document.getElementById('telefon').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const tipCredit=document.getElementById('tip-credit').value;
+  const gdpr=document.getElementById('gdpr').checked;
+  const tnc=document.getElementById('tnc').checked;
+  if(!prenume||!telefon||!email||!tipCredit){
+    alert('Te rugăm să completezi toate câmpurile obligatorii (*).');return;
+  }
+  if(!gdpr||!tnc){
+    alert('Te rugăm să accepți politica de confidențialitate și termenii și condițiile.');return;
+  }
+  document.getElementById('form-body').style.display='none';
+  document.getElementById('success-name').textContent=prenume+'!';
+  document.getElementById('form-success').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

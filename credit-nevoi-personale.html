@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Nevoi Personale – Compară Oferte | AXS Group</title>
+<meta name="description" content="Compară credite de nevoi personale de la 20+ bănci și IFN-uri partenere AXS Group. Dobânzi de la 8.85%. Fără garanții. Aprobare rapidă online.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="credit-nevoi-personale.html" class="active">Nevoi personale</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Aplică gratuit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner"><a href="index.html">Acasă</a> › Credit nevoi personale</div>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>Credit nevoi personale —<br><em>rapid</em> și flexibil</h1>
+      <p>Fără ipotecă, fără garanții. Obții până la 150.000 LEI pentru orice nevoie — renovare, mașină, vacanță sau urgențe. Dobânzi de la 8.85% / an.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn-primary">Calculează rata →</a>
+        <a href="#oferte" class="btn-outline">Compară ofertele</a>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">Fără garanții</span>
+        <span class="hero-chip">Dobândă de la 8.85% / an</span>
+        <span class="hero-chip">Până la 150.000 LEI</span>
+        <span class="hero-chip">Maxim 10 ani</span>
+      </div>
+    </div>
+
+    <div id="calculator" class="calc-card">
+      <div class="calc-title">💳 Calculator credit nevoi personale</div>
+      <div class="calc-field">
+        <label>Suma dorită (LEI)</label>
+        <div class="range-wrap">
+          <input type="range" id="suma-range" min="1000" max="150000" step="1000" value="30000" oninput="calcPersonal();updateRange(this)">
+          <div class="range-val"><span>1.000</span><span class="val-center" id="suma-val">30.000 LEI</span><span>150.000</span></div>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Perioada de rambursare</label>
+        <div class="range-wrap">
+          <input type="range" id="per-range" min="6" max="120" step="6" value="36" oninput="calcPersonal();updateRange(this)">
+          <div class="range-val"><span>6 luni</span><span class="val-center" id="per-val">36 luni</span><span>120 luni</span></div>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Venituri nete (LEI/lună)</label>
+          <input type="number" class="calc-input" id="venituri" value="4000" oninput="calcPersonal()">
+        </div>
+        <div class="calc-field">
+          <label>Tip angajare</label>
+          <select class="calc-input" id="angajat" onchange="calcPersonal()">
+            <option value="8.85">Stat / bugetar</option>
+            <option value="9.5">Privat</option>
+            <option value="10.5">PFA / SRL</option>
+            <option value="11.5">Pensionar</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-res-item"><span>Rată lunară de la</span><strong id="rata">---</strong></div>
+        <div class="calc-res-item"><span>Dobândă anuală</span><strong id="dob">---</strong></div>
+        <div class="calc-res-item"><span>Total rambursat</span><strong id="total">---</strong></div>
+      </div>
+      <button class="btn-calc" onclick="window.location='contact.html'">Compară ofertele gratuit →</button>
+    </div>
+  </div>
+</section>
+
+<div class="partners">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Instituții partenere pentru nevoi personale</div>
+    <div class="bank-grid">
+      <span class="bank-pill">BCR</span><span class="bank-pill">BRD</span>
+      <span class="bank-pill">Banca Transilvania</span><span class="bank-pill">ING</span>
+      <span class="bank-pill">Raiffeisen</span><span class="bank-pill">UniCredit</span>
+      <span class="bank-pill">TBI Bank</span><span class="bank-pill">Patria Bank</span>
+      <span class="bank-pill">Libra Bank</span><span class="bank-pill">Credius</span>
+      <span class="bank-pill">Viva Credit</span><span class="bank-pill">iCredit</span>
+    </div>
+  </div>
+</div>
+
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon">✓</div>Fără ipotecă sau garanții</div>
+    <div class="trust-item"><div class="trust-icon">🔒</div>Nu afectăm scorul FICO</div>
+    <div class="trust-item"><div class="trust-icon">⚡</div>Aprobare în 24–48 ore</div>
+    <div class="trust-item"><div class="trust-icon">📱</div>100% online</div>
+  </div>
+</div>
+
+<!-- OFERTE -->
+<section class="section" style="background:var(--surface);" id="oferte">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Cele mai bune oferte de credit personal</h2>
+      <p>Actualizate zilnic. Calcul pentru 30.000 LEI pe 36 luni.</p>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">BT</div>
+      <div class="bank-offer-info">
+        <h4>Banca Transilvania – Credit Rapid <span class="badge-best">Cel mai avantajos</span></h4>
+        <p>Fără comision de analiză, rambursare anticipată gratuită</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>8.85%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>950 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>9.30%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">ING</div>
+      <div class="bank-offer-info">
+        <h4>ING Bank – Personal Loan <span class="badge-popular">Popular</span></h4>
+        <p>Aprobare 100% online, banii în cont în 24 ore</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>9.50%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>962 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>9.95%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">BCR</div>
+      <div class="bank-offer-info">
+        <h4>BCR – OK Plus Personal</h4>
+        <p>Perioadă de grație 3 luni, asigurare de viață inclusă</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>10.20%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>975 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>10.80%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">TBI</div>
+      <div class="bank-offer-info">
+        <h4>TBI Bank – Credit Rapid Digital <span class="badge-fast">Aprobare rapidă</span></h4>
+        <p>Fără adeverință de salariu, doar extrase de cont</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>11.90%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>997 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>12.50%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="contact.html" class="btn-blue-outline">Vezi toate ofertele disponibile →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPURI -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Pentru ce poți folosi creditul?</h2>
+      <p>Un credit de nevoi personale nu necesită justificarea destinației banilor.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><div class="info-card-icon">🔨</div><h3>Renovare locuință</h3><p>Schimbi ferestrele, renovezi baia sau refaci instalația fără procedura complicată a unui credit ipotecar.</p></div>
+      <div class="info-card"><div class="info-card-icon">🚗</div><h3>Achiziție auto</h3><p>Cumperi mașina dorită fără leasing și fără să dai vehiculul drept garanție. Ești proprietarul de la prima zi.</p></div>
+      <div class="info-card"><div class="info-card-icon">✈️</div><h3>Vacanță sau events</h3><p>Nuntă, botez, aniversare sau vacanța mult visată — acoperi costurile și rambursezi confortabil în rate fixe.</p></div>
+      <div class="info-card"><div class="info-card-icon">🔄</div><h3>Consolidare datorii</h3><p>Unifici cardurile de credit și alte împrumuturi într-un singur credit cu dobândă mai mică și o rată lunară.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--surface);">
+  <div class="section-inner">
+    <div class="section-header"><h2>Întrebări frecvente</h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Care este suma maximă la credit nevoi personale?</div><div class="faq-a">La băncile partenere AXS Group, suma maximă este de obicei 150.000 LEI fără garanție. Suma exactă depinde de veniturile tale și gradul de îndatorare. Consultantul nostru calculează suma maximă eligibilă pentru profilul tău.</div></div>
+      <div class="faq-item"><div class="faq-q">Cât durează aprobarea unui credit personal?</div><div class="faq-a">Băncile partenere aprobă în 24–72 ore. ING și TBI aprobă uneori chiar în aceeași zi. AXS Group accelerează procesul prin pregătirea corectă a dosarului de la prima interacțiune.</div></div>
+      <div class="faq-item"><div class="faq-q">Am nevoie de garanții sau co-debitor?</div><div class="faq-a">Nu — creditul de nevoi personale este negarantat, fără ipotecă și fără girant obligatoriu. Unele bănci pot solicita co-debitor dacă veniturile nu acoperă suma solicitată.</div></div>
+      <div class="faq-item"><div class="faq-q">Ce se întâmplă dacă vreau să rambursez anticipat?</div><div class="faq-a">Rambursarea anticipată este un drept legal. Comisionul maxim este 1% din suma rambursată (sau 0.5% dacă mai sunt sub 12 luni). Multe bănci partenere AXS Group nu percep niciun comision de rambursare anticipată.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Aplică acum — gratuit</h2>
+  <p>Un specialist AXS Group te contactează și obții cel mai bun credit personal pentru tine.</p>
+  <a href="contact.html" class="btn-primary" style="font-size:16px;padding:16px 36px;">Aplică pentru credit personal →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a><p class="footer-desc">Broker online de credite, autorizat BNR.</p></div>
+    <div class="footer-col"><h4>Servicii</h4><ul>
+      <li><a href="credit-nevoi-personale.html">Credit nevoi personale</a></li>
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Informații</h4><ul>
+      <li><a href="#">Despre noi</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul>
+      <li><a href="#">Termeni și condiții</a></li>
+      <li><a href="#">GDPR</a></li>
+      <li><a href="#">ANPC</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AXS Group SRL — Toate drepturile rezervate.</p>
+    <div class="footer-links"><a href="#">Cookies</a><a href="#">Confidențialitate</a><a href="#">ANPC</a></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function calcPersonal(){
+  const suma=parseInt(document.getElementById('suma-range').value)||30000;
+  const luni=parseInt(document.getElementById('per-range').value)||36;
+  const dob=parseFloat(document.getElementById('angajat').value)||8.85;
+  const rata=calcRata(suma,luni,dob);
+  document.getElementById('rata').textContent=fmt(rata)+' LEI';
+  document.getElementById('dob').textContent=dob.toFixed(2)+'%';
+  document.getElementById('total').textContent=fmt(rata*luni)+' LEI';
+  document.getElementById('suma-val').textContent=fmt(suma)+' LEI';
+  document.getElementById('per-val').textContent=luni+' luni';
+  updateRange(document.getElementById('suma-range'));
+  updateRange(document.getElementById('per-range'));
+}
+calcPersonal();
+</script>
+</body>
+</html>

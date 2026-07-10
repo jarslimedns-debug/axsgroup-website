@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refinanțare Credit – Economisești Sute de Lei | AXS Group</title>
+<meta name="description" content="Refinanțează-ți creditul prin AXS Group și economisești sute de lei lunar. Compară ofertele de refinanțare de la 20+ bănci. Calculator gratuit.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.compare-row{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin-bottom:1rem;}
+.compare-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;}
+.compare-col.highlight{background:var(--blue-pale);border-color:var(--blue);}
+.compare-col h4{font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.5px;}
+.compare-col .big-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--navy);}
+.compare-col.highlight .big-num{color:var(--blue);}
+.compare-col p{font-size:12px;color:var(--text-light);margin-top:2px;}
+.arrow-mid{font-size:24px;color:var(--blue);text-align:center;font-weight:700;}
+.savings-box{border-radius:12px;padding:1.25rem;text-align:center;margin-bottom:1rem;}
+.savings-box strong{display:block;font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin:4px 0;}
+.savings-box span{font-size:13px;opacity:0.9;}
+.step-inline{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.75rem;}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:16px;flex-shrink:0;}
+.step-inline h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+.step-inline p{font-size:14px;color:var(--text-mid);line-height:1.6;}
+@media(max-width:600px){.compare-row{grid-template-columns:1fr;}.arrow-mid{transform:rotate(90deg);}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="credit-nevoi-personale.html">Nevoi personale</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+      <li><a href="refinantare.html" class="active">Refinanțare</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Aplică gratuit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner"><a href="index.html">Acasă</a> › Refinanțare credit</div>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>Refinanțare —<br>economisești <em>sute de lei</em><br>în fiecare lună</h1>
+      <p>Transferi creditul la o bancă cu dobândă mai mică și reduci rata lunară imediat. Calculezi gratuit cât economisești față de creditul actual.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn-primary">Calculează economia →</a>
+        <a href="contact.html" class="btn-outline">Aplică gratuit</a>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">Economii de până la 500 LEI/lună</span>
+        <span class="hero-chip">Consolidare mai multe credite</span>
+        <span class="hero-chip">Fără costuri ascunse</span>
+      </div>
+    </div>
+
+    <div id="calculator" class="calc-card">
+      <div class="calc-title">🔄 Calculator refinanțare</div>
+      <div class="calc-field">
+        <label>Soldul actual al creditului (LEI)</label>
+        <div class="range-wrap">
+          <input type="range" id="sold-range" min="5000" max="500000" step="1000" value="80000" oninput="calcRefi();updateRange(this)">
+          <div class="range-val"><span>5K</span><span class="val-center" id="sold-val">80.000 LEI</span><span>500K</span></div>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Dobânda actuală (%)</label>
+          <input type="number" class="calc-input" id="dob-actuala" value="12" step="0.1" oninput="calcRefi()">
+        </div>
+        <div class="calc-field">
+          <label>Luni rămase</label>
+          <input type="number" class="calc-input" id="luni-ramase" value="48" oninput="calcRefi()">
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Dobânda nouă estimată (%)</label>
+        <div class="range-wrap">
+          <input type="range" id="dob-noua" min="4" max="20" step="0.1" value="9" oninput="calcRefi();updateRange(this)">
+          <div class="range-val"><span>4%</span><span class="val-center" id="dob-noua-val">9.00%</span><span>20%</span></div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-col">
+          <h4>Rată actuală</h4>
+          <div class="big-num" id="rata-veche">---</div>
+          <p>LEI / lună</p>
+        </div>
+        <div class="arrow-mid">→</div>
+        <div class="compare-col highlight">
+          <h4>Rată nouă</h4>
+          <div class="big-num" id="rata-noua">---</div>
+          <p>LEI / lună</p>
+        </div>
+      </div>
+      <div class="savings-box" id="savings-box">
+        <span>Economisești lunar</span>
+        <strong id="economii">---</strong>
+        <span id="economii-total"></span>
+      </div>
+      <button class="btn-calc" onclick="window.location='contact.html'">Vreau să refinanțez →</button>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon">💰</div>Economii reale sau nu refinanțăm</div>
+    <div class="trust-item"><div class="trust-icon">✓</div>Analizăm toate costurile</div>
+    <div class="trust-item"><div class="trust-icon">📋</div>Gestionăm dosarul complet</div>
+    <div class="trust-item"><div class="trust-icon">🔒</div>100% gratuit și confidențial</div>
+  </div>
+</div>
+
+<!-- CAND MERITA -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Când merită să refinanțezi?</h2>
+      <p>Refinanțarea este avantajoasă când economiile depășesc costurile de transfer.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><div class="info-card-icon">📉</div><h3>Dobânda ta e mai mare cu 1.5%+</h3><p>Dacă dobânda actuală este cu cel puțin 1.5 puncte procentuale peste ofertele actuale, refinanțarea se amortizează rapid.</p></div>
+      <div class="info-card"><div class="info-card-icon">🔗</div><h3>Ai mai multe credite</h3><p>Consolidezi cardul de credit, creditul personal și rata mașinii într-un singur credit cu o singură rată lunară mai mică.</p></div>
+      <div class="info-card"><div class="info-card-icon">📅</div><h3>Vrei perioadă mai lungă</h3><p>Extinzi perioada de rambursare pentru a reduce rata lunară și a elibera cash-flow, chiar dacă totalul plătit crește ușor.</p></div>
+      <div class="info-card"><div class="info-card-icon">💼</div><h3>Veniturile tale au crescut</h3><p>Poți refinanța pe perioadă mai scurtă și scapi de credit mai repede, economisind total dobânzi semnificative.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTE -->
+<section class="section" style="background:var(--surface);" id="oferte">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Cele mai bune oferte de refinanțare</h2>
+      <p>Calcul pentru sold de 80.000 LEI pe 48 luni.</p>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">ING</div>
+      <div class="bank-offer-info">
+        <h4>ING Bank – Refinanțare Digital <span class="badge-best">Cel mai avantajos</span></h4>
+        <p>Procesare 100% online, fără deplasare la bancă, aprobare în 24 ore</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>8.90%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>1.986 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>9.35%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">BT</div>
+      <div class="bank-offer-info">
+        <h4>Banca Transilvania – BT Refinanțare</h4>
+        <p>Acceptă refinanțare de la orice bancă, perioadă flexibilă</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>9.20%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>2.002 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>9.65%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">BCR</div>
+      <div class="bank-offer-info">
+        <h4>BCR – Refinanțare Totală</h4>
+        <p>Consolidează până la 5 credite simultan, suplimentare de până la 20%</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>9.80%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>2.038 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>10.30%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="contact.html" class="btn-blue-outline">Compară toate ofertele de refinanțare →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CUM FUNCTIONEAZA -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+      <div>
+        <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:2rem;">Cum funcționează refinanțarea cu AXS Group?</h2>
+        <div class="step-inline"><div class="step-num">1</div><div><h3>Analizăm situația actuală</h3><p>Introduci detaliile creditului actual. Calculăm instant cât poți economisi și dacă refinanțarea merită după toate costurile.</p></div></div>
+        <div class="step-inline"><div class="step-num">2</div><div><h3>Identificăm cea mai bună ofertă</h3><p>Comparăm ofertele de la toate băncile partenere și alegem varianta cu economii maxime pentru profilul tău.</p></div></div>
+        <div class="step-inline"><div class="step-num">3</div><div><h3>Pregătim dosarul complet</h3><p>Brokerul AXS Group gestionează toată documentația și comunicarea cu băncile — tu nu faci nimic extra.</p></div></div>
+        <div class="step-inline"><div class="step-num">4</div><div><h3>Semnezi și economisești</h3><p>Creditul vechi se închide automat. De luna viitoare plătești noua rată, mai mică.</p></div></div>
+      </div>
+      <div>
+        <div class="info-card">
+          <div class="info-card-icon">⚠️</div>
+          <h3>Costurile de refinanțare — le calculăm pe toate</h3>
+          <p style="margin-bottom:1rem;font-size:14px;color:var(--text-mid);">AXS Group ia în calcul <strong>toate</strong> costurile înainte să recomande refinanțarea:</p>
+          <ul style="font-size:14px;color:var(--text-mid);padding-left:1.25rem;line-height:2.2;list-style:disc;">
+            <li>Comision rambursare anticipată (0–1%)</li>
+            <li>Comision analiză dosar bancă nouă</li>
+            <li>Taxe notariale (dacă e ipotecar)</li>
+            <li>Evaluare imobil ANEVAR (dacă e ipotecar)</li>
+            <li>Asigurare de viață / imobil</li>
+          </ul>
+          <p style="margin-top:1rem;font-size:13px;color:var(--blue);font-weight:600;">Refinanțăm doar dacă economisești efectiv după toate costurile incluse.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--surface);">
+  <div class="section-inner">
+    <div class="section-header"><h2>Întrebări frecvente despre refinanțare</h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Pot refinanța un credit ipotecar la altă bancă?</div><div class="faq-a">Da. Refinanțarea unui credit ipotecar implică transferul garanției (ipotecii) de la banca actuală la cea nouă. Procesul durează 3–6 săptămâni și implică costuri notariale și de evaluare. AXS Group gestionează întreg procesul.</div></div>
+      <div class="faq-item"><div class="faq-q">Pot consolida un credit personal și un card de credit?</div><div class="faq-a">Absolut. Consolidezi mai multe obligații într-un singur credit cu dobândă mai mică. Rata totală lunară scade și ai un singur creditor de gestionat.</div></div>
+      <div class="faq-item"><div class="faq-q">Cât durează procesul de refinanțare?</div><div class="faq-a">Credit personal: 5–10 zile lucrătoare. Credit ipotecar: 3–6 săptămâni (include evaluare imobil și proceduri notariale). Cu AXS Group procesul este optimizat la minimum posibil.</div></div>
+      <div class="faq-item"><div class="faq-q">Pot obține bani în plus la refinanțare?</div><div class="faq-a">Da, unele bănci permit o suplimentare de până la 20–30% față de soldul existent. Aceasta se numește refinanțare cu suplimentare și poate fi utilă dacă ai și alte nevoi financiare imediate.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Calculează cât economisești</h2>
+  <p>Specialistul AXS Group îți spune exact cu cât se reduce rata ta lunară.</p>
+  <a href="contact.html" class="btn-primary" style="font-size:16px;padding:16px 36px;">Vreau să refinanțez →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a><p class="footer-desc">Broker online de credite, autorizat BNR.</p></div>
+    <div class="footer-col"><h4>Servicii</h4><ul>
+      <li><a href="credit-nevoi-personale.html">Credit nevoi personale</a></li>
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Informații</h4><ul>
+      <li><a href="#">Despre noi</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul>
+      <li><a href="#">Termeni și condiții</a></li>
+      <li><a href="#">GDPR</a></li>
+      <li><a href="#">ANPC</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AXS Group SRL — Toate drepturile rezervate.</p>
+    <div class="footer-links"><a href="#">Cookies</a><a href="#">Confidențialitate</a><a href="#">ANPC</a></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function calcRefi(){
+  const sold=parseInt(document.getElementById('sold-range').value)||80000;
+  const dobV=parseFloat(document.getElementById('dob-actuala').value)||12;
+  const luni=parseInt(document.getElementById('luni-ramase').value)||48;
+  const dobN=parseFloat(document.getElementById('dob-noua').value)||9;
+  const rv=calcRata(sold,luni,dobV);
+  const rn=calcRata(sold,luni,dobN);
+  const eco=rv-rn;
+  const ecoTotal=eco*luni;
+  document.getElementById('rata-veche').textContent=fmt(rv);
+  document.getElementById('rata-noua').textContent=fmt(rn);
+  document.getElementById('sold-val').textContent=fmt(sold)+' LEI';
+  document.getElementById('dob-noua-val').textContent=dobN.toFixed(2)+'%';
+  const box=document.getElementById('savings-box');
+  if(eco>0){
+    document.getElementById('economii').textContent=fmt(eco)+' LEI / lună';
+    document.getElementById('economii-total').innerHTML='și <strong>'+fmt(ecoTotal)+' LEI</strong> total pe durata creditului';
+    box.style.cssText='border-radius:12px;padding:1.25rem;text-align:center;margin-bottom:1rem;background:linear-gradient(135deg,#10B981,#059669);color:white;';
+  } else {
+    document.getElementById('economii').textContent='Fără economii';
+    document.getElementById('economii-total').textContent='Dobânda nouă este mai mare decât cea actuală';
+    box.style.cssText='border-radius:12px;padding:1.25rem;text-align:center;margin-bottom:1rem;background:linear-gradient(135deg,#EF4444,#DC2626);color:white;';
+  }
+  updateRange(document.getElementById('sold-range'));
+  updateRange(document.getElementById('dob-noua'));
+}
+calcRefi();
+</script>
+</body>
+</html>

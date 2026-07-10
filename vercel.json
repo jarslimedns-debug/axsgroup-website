@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/credit-ipotecar", "dest": "/credit-ipotecar.html" },
+    { "src": "/credit-nevoi-personale", "dest": "/credit-nevoi-personale.html" },
+    { "src": "/refinantare", "dest": "/refinantare.html" },
+    { "src": "/credit-ifn", "dest": "/credit-ifn.html" },
+    { "src": "/contact", "dest": "/contact.html" }
+  ]
+}

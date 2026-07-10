@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Ipotecar – Compară Oferte | AXS Group</title>
+<meta name="description" content="Compară ofertele de credit ipotecar de la 15 bănci partenere AXS Group. Calculator ipotecar gratuit. Dobânzi de la 4.5% pe an. Avans minim 15%.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.avans-meter{height:8px;background:var(--border);border-radius:100px;margin-top:6px;overflow:hidden;}
+.avans-fill{height:100%;background:var(--blue);border-radius:100px;transition:width 0.4s;}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="credit-ipotecar.html" class="active">Credit ipotecar</a></li>
+      <li><a href="credit-nevoi-personale.html">Nevoi personale</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Aplică gratuit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Acasă</a> › Credit ipotecar
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>Credit ipotecar —<br>casa ta de <em>vis</em></h1>
+      <p>Compari ofertele de la 15 bănci partenere, calculezi rata lunară și aplici online. Dobânzi de la 4.5% pe an, avans de la 15%.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn-primary">Calculează rata →</a>
+        <a href="#oferte" class="btn-outline">Vezi ofertele</a>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">Avans minim 15%</span>
+        <span class="hero-chip">Dobândă de la 4.5% / an</span>
+        <span class="hero-chip">Până la 35 ani</span>
+        <span class="hero-chip">RON sau EUR</span>
+      </div>
+    </div>
+
+    <div id="calculator" class="calc-card">
+      <div class="calc-title">🏠 Calculator credit ipotecar</div>
+      <div class="calc-field">
+        <label>Valoarea locuinței (LEI)</label>
+        <div class="range-wrap">
+          <input type="range" id="val-imobil" min="100000" max="2000000" step="10000" value="400000" oninput="calcIpotecar();updateRange(this)">
+          <div class="range-val"><span>100K</span><span class="val-center" id="val-txt">400.000 LEI</span><span>2M</span></div>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Avans (%)</label>
+        <div class="range-wrap">
+          <input type="range" id="avans-pct" min="15" max="50" step="1" value="25" oninput="calcIpotecar();updateRange(this)">
+          <div class="range-val"><span>15%</span><span class="val-center" id="avans-txt">25% – 100.000 LEI</span><span>50%</span></div>
+        </div>
+        <div class="avans-meter"><div class="avans-fill" id="avans-fill" style="width:25%"></div></div>
+      </div>
+      <div class="calc-field">
+        <label>Perioada (ani)</label>
+        <div class="range-wrap">
+          <input type="range" id="per-ani" min="5" max="35" step="1" value="25" oninput="calcIpotecar();updateRange(this)">
+          <div class="range-val"><span>5 ani</span><span class="val-center" id="per-txt">25 ani</span><span>35 ani</span></div>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Monedă</label>
+          <select class="calc-input" id="moneda" onchange="calcIpotecar()">
+            <option value="RON">RON</option>
+            <option value="EUR">EUR</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Tip dobândă</label>
+          <select class="calc-input" id="tip-dob" onchange="calcIpotecar()">
+            <option value="4.5">Fixă 5 ani – 4.50%</option>
+            <option value="5.2">Variabilă IRCC – 5.20%</option>
+            <option value="4.9">Noua Casă – 4.90%</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-res-item"><span>Suma împrumutată</span><strong id="suma-imp">---</strong></div>
+        <div class="calc-res-item"><span>Rată lunară de la</span><strong id="rata-ip">---</strong></div>
+        <div class="calc-res-item"><span>Total dobânzi</span><strong id="total-dob">---</strong></div>
+      </div>
+      <button class="btn-calc" onclick="window.location='contact.html'">Aplică pentru credit ipotecar →</button>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;text-align:center;">Calcul estimativ. Oferta finală depinde de profilul financiar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTE BANCI -->
+<section class="section" style="background:var(--surface);" id="oferte">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Cele mai bune oferte de credit ipotecar</h2>
+      <p>Actualizate zilnic. Calcul pentru 300.000 LEI pe 25 ani.</p>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">BT</div>
+      <div class="bank-offer-info">
+        <h4>Banca Transilvania – Credit Ipotecar Standard <span class="badge-best">Cel mai bun</span></h4>
+        <p>Dobândă fixă 5 ani, fără comision lunar de administrare</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>4.50%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>1.667 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>4.89%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">BCR</div>
+      <div class="bank-offer-info">
+        <h4>BCR – Noua Casă <span class="badge-popular">Popular</span></h4>
+        <p>Garanție de stat 60%, avans 5% pentru prima locuință</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>4.90%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>1.742 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>5.20%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">ING</div>
+      <div class="bank-offer-info">
+        <h4>ING Bank – Home'Bank</h4>
+        <p>Proces 100% online, aprobare rapidă, fără comisioane ascunse</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>5.20%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>1.795 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>5.45%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div class="bank-offer-card">
+      <div class="bank-logo">BRD</div>
+      <div class="bank-offer-info">
+        <h4>BRD Groupe Société Générale</h4>
+        <p>Perioadă de grație 6 luni, asigurare de viață inclusă</p>
+        <div class="bank-offer-rates">
+          <div class="bank-rate"><strong>5.35%</strong><span>Dobândă / an</span></div>
+          <div class="bank-rate"><strong>1.820 LEI</strong><span>Rată lunară</span></div>
+          <div class="bank-rate"><strong>5.60%</strong><span>DAE</span></div>
+        </div>
+      </div>
+      <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Aplică acum</a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="contact.html" class="btn-blue-outline">Compară toate cele 15 oferte →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONDITII -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Condiții generale de eligibilitate</h2>
+      <p>Ce trebuie să știi înainte să aplici pentru un credit ipotecar.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><div class="info-card-icon">👤</div><h3>Vârstă și cetățenie</h3><p>Minim 18 ani. Cetățean român sau rezident cu permis valabil. Vârsta la finalizare: maxim 65–70 ani în funcție de bancă.</p></div>
+      <div class="info-card"><div class="info-card-icon">💼</div><h3>Venituri și angajare</h3><p>Minim 3–6 luni la actualul angajator. Grad de îndatorare maxim 40% din venitul net lunar. Se acceptă și venituri PFA, dividende, chirii.</p></div>
+      <div class="info-card"><div class="info-card-icon">🏦</div><h3>Avans minim</h3><p>Standard: 15%. Noua Casă: 5%. A doua proprietate: 25–35%. Avansul trebuie dovedit în cont cu cel puțin 30 zile înainte.</p></div>
+      <div class="info-card"><div class="info-card-icon">📋</div><h3>Documente necesare</h3><p>CI, adeverință salariu, extrase de cont 3 luni, documente proprietate, evaluare ANEVAR. AXS Group pregătește dosarul complet pentru tine.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--surface);">
+  <div class="section-inner">
+    <div class="section-header"><h2>Întrebări frecvente</h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Cât durează aprobarea unui credit ipotecar?</div><div class="faq-a">Pre-aprobarea se obține în 24–48 ore. Aprobarea finală durează 2–4 săptămâni de la dosarul complet. Cu AXS Group procesul este optimizat prin pregătirea corectă a documentelor de la bun început.</div></div>
+      <div class="faq-item"><div class="faq-q">Care este avansul minim în 2026?</div><div class="faq-a">Avansul minim standard este 15% din valoarea locuinței. Prin programul Noua Casă avansul poate fi de doar 5%. Dacă deja deții o proprietate, avansul minim crește la 25–35%.</div></div>
+      <div class="faq-item"><div class="faq-q">Pot lua credit ipotecar cu venituri din PFA?</div><div class="faq-a">Da, veniturile din PFA sunt acceptate de majoritatea băncilor partenere. Sunt necesare ultimele 2 declarații fiscale și minim 12 luni de activitate. AXS Group identifică băncile cele mai favorabile pentru PFA-uri.</div></div>
+      <div class="faq-item"><div class="faq-q">Ce înseamnă IRCC și cum afectează rata?</div><div class="faq-a">IRCC este indicele de referință pentru creditele variabile, actualizat trimestrial. O dobândă variabilă = IRCC + marja fixă a băncii. Dobânda fixă pe 5 ani oferă protecție față de variațiile IRCC.</div></div>
+      <div class="faq-item"><div class="faq-q">Serviciul AXS Group este gratuit?</div><div class="faq-a">Da, 100% gratuit pentru tine. Nu există comisioane sau taxe. Suntem remunerați de instituțiile financiare partenere exclusiv când tu obții efectiv creditul.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Gata să faci primul pas?</h2>
+  <p>Un specialist AXS Group te contactează în 30 de minute cu cea mai bună ofertă.</p>
+  <a href="contact.html" class="btn-primary" style="font-size:16px;padding:16px 36px;">Aplică gratuit pentru credit ipotecar →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a><p class="footer-desc">Broker online de credite, autorizat BNR. Comparăm ofertele de la 25+ instituții financiare din România.</p></div>
+    <div class="footer-col"><h4>Servicii</h4><ul>
+      <li><a href="credit-nevoi-personale.html">Credit nevoi personale</a></li>
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Informații</h4><ul>
+      <li><a href="#">Despre noi</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">GDPR</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul>
+      <li><a href="#">Termeni și condiții</a></li>
+      <li><a href="#">Politică cookies</a></li>
+      <li><a href="#">ANPC</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AXS Group SRL — Toate drepturile rezervate.</p>
+    <div class="footer-links"><a href="#">Cookies</a><a href="#">Confidențialitate</a><a href="#">ANPC</a></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function calcIpotecar(){
+  const val=parseInt(document.getElementById('val-imobil').value)||400000;
+  const avPct=parseInt(document.getElementById('avans-pct').value)||25;
+  const ani=parseInt(document.getElementById('per-ani').value)||25;
+  const dob=parseFloat(document.getElementById('tip-dob').value)||4.5;
+  const moneda=document.getElementById('moneda').value;
+  const avans=Math.round(val*avPct/100);
+  const suma=val-avans;
+  const luni=ani*12;
+  const rata=calcRata(suma,luni,dob);
+  const suf=moneda==='EUR'?' EUR':' LEI';
+  document.getElementById('suma-imp').textContent=fmt(suma)+suf;
+  document.getElementById('rata-ip').textContent=fmt(rata)+suf;
+  document.getElementById('total-dob').textContent=fmt(rata*luni-suma)+suf;
+  document.getElementById('val-txt').textContent=fmt(val)+suf;
+  document.getElementById('avans-txt').textContent=avPct+'% – '+fmt(avans)+suf;
+  document.getElementById('per-txt').textContent=ani+' ani';
+  document.getElementById('avans-fill').style.width=(avPct*2)+'%';
+  ['val-imobil','avans-pct','per-ani'].forEach(id=>updateRange(document.getElementById(id)));
+}
+calcIpotecar();
+</script>
+</body>
+</html>

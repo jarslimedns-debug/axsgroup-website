@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit IFN Rapid – Aprobare în Ore | AXS Group</title>
+<meta name="description" content="Credit IFN rapid online prin AXS Group. Aprobare în câteva ore, chiar și cu scoring mic. Compară ofertele de la 12 IFN-uri partenere. 500–20.000 LEI.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.ifn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.ifn-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all 0.2s;position:relative;overflow:hidden;}
+.ifn-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 25px rgba(27,79,216,0.1);}
+.ifn-card-badge{position:absolute;top:12px;right:12px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;}
+.badge-instant{background:#FEF3C7;color:#92400E;}
+.ifn-logo{width:60px;height:60px;background:var(--surface);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--text-mid);margin:0 auto 1rem;border:1px solid var(--border);}
+.ifn-card h3{font-size:15px;font-weight:700;margin-bottom:0.5rem;}
+.ifn-card .rate{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--blue);margin:0.5rem 0;}
+.ifn-card .rate span{font-size:13px;font-weight:400;color:var(--text-light);}
+.ifn-card p{font-size:12px;color:var(--text-mid);margin-bottom:1rem;line-height:1.5;}
+.warning-box{background:#FFFBEB;border:1px solid #FCD34D;border-radius:var(--radius);padding:1.5rem;}
+.warning-box h4{font-size:15px;font-weight:700;color:#92400E;margin-bottom:0.5rem;}
+.warning-box p{font-size:14px;color:#78350F;line-height:1.6;}
+.pros-cons-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.pros-box{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:var(--radius);padding:1.5rem;}
+.cons-box{background:#FEF2F2;border:1px solid #FCA5A5;border-radius:var(--radius);padding:1.5rem;}
+.pros-box h4{color:#065F46;font-size:15px;font-weight:700;margin-bottom:1rem;}
+.cons-box h4{color:#991B1B;font-size:15px;font-weight:700;margin-bottom:1rem;}
+.styled-list{list-style:none;padding:0;}
+.styled-list li{font-size:14px;line-height:2;padding-left:1.25rem;position:relative;color:var(--text-mid);}
+.pros-box li::before{content:'✓';position:absolute;left:0;color:#10B981;font-weight:700;}
+.cons-box li::before{content:'✗';position:absolute;left:0;color:#EF4444;font-weight:700;}
+@media(max-width:768px){.ifn-grid{grid-template-columns:1fr 1fr;}.pros-cons-grid{grid-template-columns:1fr;}}
+@media(max-width:480px){.ifn-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="credit-nevoi-personale.html">Nevoi personale</a></li>
+      <li><a href="credit-ifn.html" class="active">Credit IFN</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Aplică gratuit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner"><a href="index.html">Acasă</a> › Credit IFN rapid</div>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>Credit IFN —<br>banii în cont<br><em>în câteva ore</em></h1>
+      <p>Ai nevoie urgentă de bani? IFN-urile partenere AXS Group aprobă rapid, chiar și cu scoring mai mic sau venituri nestandard. Compari gratuit toate ofertele.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn-primary">Calculează rata →</a>
+        <a href="#ifn-list" class="btn-outline">Vezi IFN-urile</a>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">Aprobare în 1–24 ore</span>
+        <span class="hero-chip">Fără adeverință salariu</span>
+        <span class="hero-chip">Chiar și cu restanțe</span>
+        <span class="hero-chip">500 – 20.000 LEI</span>
+      </div>
+    </div>
+
+    <div id="calculator" class="calc-card">
+      <div class="calc-title">⚡ Calculator credit IFN</div>
+      <div class="calc-field">
+        <label>Suma dorită (LEI)</label>
+        <div class="range-wrap">
+          <input type="range" id="suma-range" min="500" max="20000" step="500" value="5000" oninput="calcIFN();updateRange(this)">
+          <div class="range-val"><span>500</span><span class="val-center" id="suma-val">5.000 LEI</span><span>20.000</span></div>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Perioada de rambursare</label>
+        <div class="range-wrap">
+          <input type="range" id="per-range" min="1" max="60" step="1" value="12" oninput="calcIFN();updateRange(this)">
+          <div class="range-val"><span>1 lună</span><span class="val-center" id="per-val">12 luni</span><span>60 luni</span></div>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label>Profil financiar</label>
+        <select class="calc-input" id="profil" onchange="calcIFN()">
+          <option value="18">Venituri regulate, scoring bun</option>
+          <option value="28">Venituri neregulate / PFA</option>
+          <option value="38">Scoring mic sau restanțe minore</option>
+          <option value="55">Restanțe active în Biroul de Credit</option>
+        </select>
+      </div>
+      <div class="calc-result">
+        <div class="calc-res-item"><span>Rată lunară de la</span><strong id="rata">---</strong></div>
+        <div class="calc-res-item"><span>Dobândă anuală</span><strong id="dob">---</strong></div>
+        <div class="calc-res-item"><span>Cost total credit</span><strong id="total">---</strong></div>
+      </div>
+      <button class="btn-calc" onclick="window.location='contact.html'">Compară ofertele IFN →</button>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;text-align:center;">⚠️ DAE la IFN poate fi semnificativ mai mare decât la bănci. Citește contractul cu atenție.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WARNING -->
+<div style="background:#FFFBEB;border-bottom:1px solid #FCD34D;padding:1.5rem 2rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="warning-box" style="border:none;background:transparent;padding:0;">
+      <h4>⚠️ Informație importantă despre creditele IFN</h4>
+      <p>Creditele IFN au dobânzi anuale semnificativ mai mari decât creditele bancare. DAE poate varia între 18% și 300%+ în funcție de instituție și profilul clientului. AXS Group recomandă creditele IFN doar pentru nevoi urgente pe termen scurt. Dacă ești eligibil pentru un credit bancar, acesta este întotdeauna mai avantajos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon">⚡</div>Aprobare în 1–24 ore</div>
+    <div class="trust-item"><div class="trust-icon">📄</div>Documente minime</div>
+    <div class="trust-item"><div class="trust-icon">🏠</div>Fără garanții imobiliare</div>
+    <div class="trust-item"><div class="trust-icon">✓</div>Și cu restanțe în BC</div>
+  </div>
+</div>
+
+<!-- IFN LIST -->
+<section class="section" style="background:var(--surface);" id="ifn-list">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>IFN-urile partenere AXS Group</h2>
+      <p>Compari ofertele de la 12 instituții financiare nebancare autorizate BNR.</p>
+    </div>
+    <div class="ifn-grid">
+      <div class="ifn-card">
+        <span class="ifn-card-badge badge-best">Cel mai bun</span>
+        <div class="ifn-logo">VC</div>
+        <h3>Viva Credit</h3>
+        <div class="rate">18% <span>/ an</span></div>
+        <p>Până la 20.000 LEI, 60 luni. Aprobare online, bani în cont în 24 ore.</p>
+        <a href="contact.html" class="btn-blue-outline">Aplică acum</a>
+      </div>
+      <div class="ifn-card">
+        <span class="ifn-card-badge badge-instant">Instant</span>
+        <div class="ifn-logo">IC</div>
+        <h3>iCredit</h3>
+        <div class="rate">24% <span>/ an</span></div>
+        <p>Până la 15.000 LEI. Decizie în 15 minute, fără adeverință salariu.</p>
+        <a href="contact.html" class="btn-blue-outline">Aplică acum</a>
+      </div>
+      <div class="ifn-card">
+        <div class="ifn-logo">CR</div>
+        <h3>Credius IFN</h3>
+        <div class="rate">22% <span>/ an</span></div>
+        <p>Până la 20.000 LEI, acceptă venituri din chirii, dividende, PFA.</p>
+        <a href="contact.html" class="btn-blue-outline">Aplică acum</a>
+      </div>
+      <div class="ifn-card">
+        <span class="ifn-card-badge badge-instant">Rapid</span>
+        <div class="ifn-logo">MG</div>
+        <h3>Mogo IFN</h3>
+        <div class="rate">28% <span>/ an</span></div>
+        <p>Și cu restanțe în Biroul de Credit. Până la 10.000 LEI, 36 luni.</p>
+        <a href="contact.html" class="btn-blue-outline">Aplică acum</a>
+      </div>
+      <div class="ifn-card">
+        <div class="ifn-logo">OC</div>
+        <h3>Ocean Credit</h3>
+        <div class="rate">35% <span>/ an</span></div>
+        <p>Aprobare în 2 ore, inclusiv pensionari. Sume 1.000 – 8.000 LEI.</p>
+        <a href="contact.html" class="btn-blue-outline">Aplică acum</a>
+      </div>
+      <div class="ifn-card">
+        <div class="ifn-logo">TBI</div>
+        <h3>TBI Bank (IFN)</h3>
+        <div class="rate">19% <span>/ an</span></div>
+        <p>Condiții aproape bancare, procesare rapidă. Până la 20.000 LEI.</p>
+        <a href="contact.html" class="btn-blue-outline">Aplică acum</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROS CONS -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>IFN vs Bancă — ce alegem?</h2>
+      <p>AXS Group te ajută să iei decizia corectă pentru situația ta.</p>
+    </div>
+    <div class="pros-cons-grid">
+      <div>
+        <div class="pros-box" style="margin-bottom:1.25rem;">
+          <h4>✅ Avantajele unui credit IFN</h4>
+          <ul class="styled-list">
+            <li>Aprobare rapidă — uneori în aceeași zi</li>
+            <li>Condiții mai permisive de eligibilitate</li>
+            <li>Documentație minimă necesară</li>
+            <li>Acceptă venituri nestandard (PFA, chirii)</li>
+            <li>Posibil chiar cu restanțe în Biroul de Credit</li>
+            <li>Fără garanții imobiliare</li>
+          </ul>
+        </div>
+        <div class="cons-box">
+          <h4>❌ Dezavantajele unui credit IFN</h4>
+          <ul class="styled-list">
+            <li>Dobânzi mult mai mari decât la bănci</li>
+            <li>DAE poate ajunge la sute de procente</li>
+            <li>Sume mai mici disponibile</li>
+            <li>Penalități mari la întârzieri</li>
+            <li>Perioade mai scurte de rambursare</li>
+          </ul>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">💡</div>
+        <h3>Recomandarea AXS Group</h3>
+        <p style="margin-bottom:1rem;font-size:14px;color:var(--text-mid);">Înainte de a aplica la un IFN, verificăm dacă ești eligibil la o bancă parteneră. De multe ori, clienții care cred că nu se califică pentru un credit bancar, se califică de fapt cu ajutorul unui broker experimentat.</p>
+        <p style="margin-bottom:1.5rem;font-size:14px;color:var(--text-mid);">Dacă banca nu este o opțiune, ne asigurăm că alegi IFN-ul cu cel mai mic cost total pentru nevoile tale specifice.</p>
+        <a href="contact.html" class="btn-primary" style="font-size:14px;">Verifică eligibilitatea gratuit →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--surface);">
+  <div class="section-inner">
+    <div class="section-header"><h2>Întrebări frecvente despre creditele IFN</h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Ce documente sunt necesare pentru un credit IFN?</div><div class="faq-a">De obicei: act de identitate valabil, număr de telefon activ și un cont bancar. Unele IFN-uri cer și extrase de cont pe 3 luni sau ultima fluturașă. Adeverința de venit nu este obligatorie la toate IFN-urile partenere AXS Group.</div></div>
+      <div class="faq-item"><div class="faq-q">Pot obține credit IFN dacă am restanțe în Biroul de Credit?</div><div class="faq-a">Da, unele IFN-uri partenere acceptă clienți cu restanțe, în funcție de severitatea și vechimea lor. Dobânzile vor fi mai ridicate. AXS Group identifică cele mai potrivite opțiuni pentru profilul tău specific.</div></div>
+      <div class="faq-item"><div class="faq-q">Cât de rapidă este aprobarea la un IFN?</div><div class="faq-a">Cele mai rapide IFN-uri aprobă în 15–60 minute de la trimiterea documentelor online. Banii ajung în cont de obicei în aceeași zi sau cel târziu a doua zi lucrătoare.</div></div>
+      <div class="faq-item"><div class="faq-q">Care este diferența dintre IFN și bancă?</div><div class="faq-a">Băncile sunt reglementate mai strict de BNR și oferă dobânzi mai mici, dar cu criterii de eligibilitate mai stricte. IFN-urile sunt mai flexibile în aprobare, dar practică dobânzi mai mari. Ambele tipuri sunt supravegheate de BNR.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ai nevoie urgentă de bani?</h2>
+  <p>Completezi formularul și te contactăm în maxim 30 de minute cu cea mai bună soluție.</p>
+  <a href="contact.html" class="btn-primary" style="font-size:16px;padding:16px 36px;">Aplică pentru credit IFN →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><a href="index.html" class="logo"><span class="logo-text">AXS<span> Group</span></span></a><p class="footer-desc">Broker online de credite, autorizat BNR.</p></div>
+    <div class="footer-col"><h4>Servicii</h4><ul>
+      <li><a href="credit-nevoi-personale.html">Credit nevoi personale</a></li>
+      <li><a href="credit-ipotecar.html">Credit ipotecar</a></li>
+      <li><a href="refinantare.html">Refinanțare</a></li>
+      <li><a href="credit-ifn.html">Credit IFN</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Informații</h4><ul>
+      <li><a href="#">Despre noi</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul>
+      <li><a href="#">Termeni și condiții</a></li>
+      <li><a href="#">GDPR</a></li>
+      <li><a href="#">ANPC</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AXS Group SRL — Toate drepturile rezervate.</p>
+    <div class="footer-links"><a href="#">Cookies</a><a href="#">Confidențialitate</a><a href="#">ANPC</a></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function calcIFN(){
+  const suma=parseInt(document.getElementById('suma-range').value)||5000;
+  const luni=parseInt(document.getElementById('per-range').value)||12;
+  const dob=parseFloat(document.getElementById('profil').value)||18;
+  const rata=calcRata(suma,luni,dob);
+  document.getElementById('rata').textContent=fmt(rata)+' LEI';
+  document.getElementById('dob').textContent=dob.toFixed(0)+'%+';
+  document.getElementById('total').textContent=fmt(rata*luni)+' LEI';
+  document.getElementById('suma-val').textContent=fmt(suma)+' LEI';
+  document.getElementById('per-val').textContent=luni+' luni';
+  updateRange(document.getElementById('suma-range'));
+  updateRange(document.getElementById('per-range'));
+}
+calcIFN();
+</script>
+</body>
+</html>
